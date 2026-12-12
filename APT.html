@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trail Directory</title>
+
+<style>
+    body {
+        background-color: #e5efdf;
+        color: #111111;
+        font-family: Arial, Verdana, sans-serif;
+        margin: 0;
+        padding: 30px;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .search-area {
+        margin: 25px 0;
+    }
+
+    input {
+        padding: 12px;
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #444;
+        border-radius: 5px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        background: white;
+        border-radius: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        padding: 13px;
+        text-align: left;
+        border: 1px solid #cccccc;
+    }
+
+    th {
+        background-color: #c4d9b8;
+        white-space: nowrap;
+    }
+
+    th button {
+        font: inherit;
+        font-weight: bold;
+        color: #111111;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+    }
+
+    th button:hover {
+        text-decoration: underline;
+    }
+
+    th button:focus,
+    input:focus,
+    a:focus {
+        outline: 3px solid #174e91;
+        outline-offset: 3px;
+    }
+
+    td a {
+        color: #174c26;
+        text-decoration: underline;
+        white-space: nowrap;
+    }
+
+    td a:hover {
+        color: #244528;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f3f7f0;
+    }
+
+    tr:hover {
+        background-color: #e1edd9;
+    }
+
+    .gallery-link {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 12px 20px;
+        background-color: #315c35;
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .gallery-link:hover {
+        background-color: #244528;
+    }
+
+    .sort-instructions {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>All Persons Trails in Western Massachusetts</h1>
+
+<p>
+Here is information about some of the All Persons Trails in Western Massachusetts.  Please note that this list is not comprehensive.
+</p>
+
+<p>
+    For more information about All Persons Trails, visit
+    <a href="https://www.unpavedtrailsforall.org/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Unpaved Trails for All's website</a>.
+</p>
+
+<p>
+    <a class="gallery-link" href="photos.html">
+        View Trail Photo Gallery →
+    </a>
+</p>
+
+<div class="search-area">
+
+    <label for="search">
+        <strong>Search and filter trails:</strong>
+    </label>
+
+    <br><br>
+
+    <input
+        type="search"
+        id="search"
+        placeholder="Search all trail information..."
+        aria-label="Search all trail information">
+
+</div>
+
+<p class="sort-instructions">
+    Select a column heading to sort its information. Select it again to reverse the order. Scroll to the right to access all features.
+</p>
+
+<div class="table-wrapper">
+
+<table id="trailTable">
+
+    <thead>
+        <tr id="tableHeaders"></tr>
+    </thead>
+
+    <tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+<p id="resultCount" aria-live="polite"></p>
+
+</div>
+
+
+<script>
+
+// ========================================
+// EDIT YOUR TRAIL INFORMATION HERE
+// ========================================
+
+const columns = [
+    "Trail Name",
+    "Trailhead Address",
+    "Distance from Trailhead to Closest Bus Stop",
+    "Trail Length",
+    "Parking Lot Surface",
+    "Number of ADA Parking Spots",
+    "Restrooms",
+    "Trail Type",
+    "Trail Width",
+    "Trail Surface Materials",
+    "Running Slopes",
+    "Quantity of Seating",
+    "Description of Seating",
+    "Experiences Offered",
+    "Educational Signage",
+    "Drinking Water",
+    "Post-and-Rope/Cable Guides",
+    "Braille Signage",
+    "Trail Edging",
+    "Website",
+    "Other"
+];
+
+// Enter your trail information below.
+// Keep the information in the same order
+// as the column headings above.
+
+const trails = [
+
+    [
+        "Arcadia All Persons Trail",
+        "127 Combs Rd, Easthampton, MA 01027",
+        "1.5 miles (Oneil St S)",
+        "0.16 miles",
+        "Asphalt",
+        "2",
+        "Yes",
+        "Loop",
+        "5 feet",
+        "Crushed stone and boardwalk",
+        "<=8.33%",
+        "5",
+        "Some ADA accessible",
+        "Overlooks a vernal pool, also offers views of forest and meadow/grassland",
+        "Yes",
+        "Yes",
+        "Yes",
+        "No",
+        "No",
+        "https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/arcadia/accessibility",
+        "Follow this link to download the audio guide: https://www.google.com/url?q=https://www.massaudubon.org/content/download/2804/file/ArcadiaBooklet.pdf?inLanguage%3Deng-US%26version%3D2&sa=D&source=editors&ust=1797100671858561&usg=AOvVaw14DnkS4zzg5lXqMF2IxsXz"
+    ],
+
+    [
+        "Fort River Trail at Silvio O. Conte",
+        "69 Moody Bridge Rd, Hadley, MA 01035",
+        "1.2 miles (Russell / Spruce Hill W)",
+        "1.2 miles",
+        "Crushed stone and gravel",
+        "3",
+        "Yes, 1 ADA accessible porta-potty",
+        "Loop",
+        "5 feet",
+        "Crushed stone and boardwalk",
+        "<=8.33%",
+        "15",
+        "ADA accessible",
+        "Grassland, second-growth forest, riparian forest, shrub-scrub, wetland",
+        "Yes",
+        "No",
+        "No",
+        "No",
+        "Yes",
+        "https://www.kestreltrust.org/places/fort-river-trail-at-the-conte-refuge/",
+        "N/A"
+    ],
+
+    [
+        "Hickory Ridge",
+        "191 West Pomeroy Lane, Amherst, MA 01002",
+        "0.6 miles (Pomeroy Lane)",
+        "1 mile",
+        "Asphalt",
+        "2",
+        "No",
+        "Loop",
+        "6 feet",
+        "Crushed stone, boardwalk",
+        "<=5%",
+        "0",
+        "N/A",
+        "Ecologically restored golf course, Fort River",
+        "No",
+        "No",
+        "No",
+        "No",
+        "No",
+        "https://www.amherstma.gov/3630/Hickory-Ridge",
+        "N/A"
+    ],
+
+    [
+        "Kevin Flood Trail",
+        "279-401 State Street, Amherst 01002",
+        "1.2 miles (East Pleasant Street / Pine Street)",
+        "0.3 miles",
+        "Asphalt",
+        "1",
+        "No",
+        "Out-and-back",
+        "5 feet",
+        "Gravel",
+        "<=8.33%",
+        "0",
+        "N/A",
+        "Forest and views of Cushman Brook",
+        "No",
+        "No",
+        "Yes",
+        "No",
+        "No",
+        "None",
+        "N/A"
+    ],
+
+    [
+        "Lake Wallace Sensory Trail",
+        "5 Whitlock Way Belchertown, MA 01007",
+        "0.4 miles (State / Front)",
+        "1.25 miles",
+        "Asphalt",
+        "4",
+        "Yes, 2 porta-potties",
+        "Loop and out-and-back",
+        "3.5-5 feet",
+        "Crushed stone, boardwalk",
+        "<=8.33%",
+        "2",
+        "1 is ADA accessible",
+        "Views of a wetland habitat, semi-wooded area, wooded area, open field",
+        "Yes",
+        "No",
+        "Yes",
+        "Yes",
+        "No",
+        "https://www.belchertown.org/515/Lake-Wallace",
+        "N/A"
+    ],
+
+    [
+        "Mount Tom North",
+        "96 East St, Easthampton, MA 01027",
+        "2.7 miles (Parsons / Federal)",
+        "0.38 miles",
+        "Asphalt",
+        "2",
+        "No",
+        "Out-and-back",
+        "3-5 feet",
+        "Crushed stone: Compacted 3/8-inch minus",
+        "5-8.33%, no more than 200 feet before level landings",
+        "6",
+        "ADA accessible",
+        "Wildflowers, forest, meadow, shrub meadow, view of the valley",
+        "Yes",
+        "No",
+        "No",
+        "No",
+        "No",
+        "https://easthamptonma.gov/424/Mt-Tom-North-Trailhead-Park",
+        "N/A"
+    ],
+
+    [
+        "Mutter's Field Trail",
+        "405-417 East St, Easthampton, MA 01027",
+        "0.8 miles (Intersection of Holyoke Street and Allen Street)",
+        "0.34 miles",
+        "Asphalt",
+        "2",
+        "No",
+        "Loop",
+        "5 feet",
+        "Crushed stone",
+        "<=8.33%",
+        "7",
+        "ADA accessible",
+        "Large meadow, surrounding woodlands and two small brooks",
+        "Yes",
+        "No",
+        "No",
+        "No",
+        "Yes",
+        "https://www.pctland.org/mutter-field-accessible-trail-project/",
+        "Connects to the Brickyard Brook trail"
+    ],
+
+    [
+        "River to Range Trail",
+        "246 Ferry St., South Hadley, MA 01075",
+        "1.1 miles (South Hadley Village Commons)",
+        "0.75 miles",
+        "Gravel",
+        "0",
+        "No",
+        "Loop",
+        "3-4 feet",
+        "Crushed stone and gravel",
+        "<=8.33%",
+        "5",
+        "Not ADA accessible",
+        "Meadow and floodplain forest",
+        "Yes",
+        "No",
+        "No",
+        "No",
+        "No",
+        "https://www.kestreltrust.org/places/river-to-range-trail/",
+        "There are over 3.5 miles of trails throughout the Bachelor Brook - Stony Brook Conservation Area"
+    ],
+
+    [
+        "Terrace Trails",
+        "58 Pomeroy Terrace, Northampton 01060",
+        "0.7 miles (Academy of Music)",
+        "0.24 miles",
+        "Asphalt",
+        "1",
+        "No",
+        "Loop",
+        "5'-6.5 feet",
+        "Crushed stone",
+        "<=5%",
+        "2",
+        "Not ADA accessible",
+        "Floodplain forest, small pollinator garden",
+        "Yes, at trailhead",
+        "No",
+        "No",
+        "No",
+        "Yes",
+        "https://www.northamptonma.gov/DocumentCenter/View/8696/Terrace-Trails-Map-617-Upgrade?bidId=",
+        "N/A"
+    ]
+
+];
+
+
+// ========================================
+// SORTING FUNCTIONALITY
+// ========================================
+
+const headerRow = document.getElementById("tableHeaders");
+const tableBody = document.getElementById("tableBody");
+const searchInput = document.getElementById("search");
+const resultCount = document.getElementById("resultCount");
+
+let sortColumn = -1;
+let sortAscending = true;
+
+
+// ========================================
+// CREATE CLICKABLE COLUMN HEADINGS
+// ========================================
+
+columns.forEach((column, index) => {
+
+    const th = document.createElement("th");
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = column + " ↕";
+
+    button.addEventListener("click", () => {
+
+        if (sortColumn === index) {
+            sortAscending = !sortAscending;
+        } else {
+            sortColumn = index;
+            sortAscending = true;
+        }
+
+        renderTable();
+
+    });
+
+    th.appendChild(button);
+    headerRow.appendChild(th);
+
+});
+
+
+// ========================================
+// DISPLAY AND SORT THE TABLE
+// ========================================
+
+function renderTable() {
+
+    tableBody.innerHTML = "";
+
+    const searchTerm = searchInput.value.toLowerCase();
+
+    // Filter all columns using the search box.
+
+    let filteredTrails = trails.filter(trail =>
+
+        trail.some(value =>
+            String(value).toLowerCase().includes(searchTerm)
+        )
+
+    );
+
+
+    // Sort by the selected column.
+
+    if (sortColumn !== -1) {
+
+        filteredTrails.sort((a, b) => {
+
+            const x = a[sortColumn];
+            const y = b[sortColumn];
+
+            let comparison;
+
+            if (
+                typeof x === "number" &&
+                typeof y === "number"
+            ) {
+                comparison = x - y;
+            } else {
+                comparison = String(x).localeCompare(
+                    String(y),
+                    undefined,
+                    { numeric: true, sensitivity: "base" }
+                );
+            }
+
+            return sortAscending
+                ? comparison
+                : -comparison;
+
+        });
+
+    }
+
+
+    // Update the sorting indicators.
+
+    const headingButtons = headerRow.querySelectorAll("button");
+
+    headingButtons.forEach((button, index) => {
+
+        button.textContent = columns[index] + " ↕";
+
+        button.setAttribute("aria-label", "Sort by " + columns[index]);
+
+        if (sortColumn === index) {
+
+            const arrow = sortAscending ? " ▲" : " ▼";
+
+            button.textContent = columns[index] + arrow;
+
+            button.setAttribute(
+                "aria-label",
+                "Sort by " + columns[index] +
+                (sortAscending ? ", ascending" : ", descending")
+            );
+
+        }
+
+    });
+
+
+    // Populate the table and create short clickable links.
+
+    filteredTrails.forEach(trail => {
+
+        const row = document.createElement("tr");
+
+        trail.forEach((value, columnIndex) => {
+
+            const cell = document.createElement("td");
+
+            const text = String(value);
+
+            // Find web addresses anywhere in the cell.
+            const urlPattern = /https?:\/\/[^\s<>"']+/g;
+
+            let lastIndex = 0;
+            let match;
+
+            while ((match = urlPattern.exec(text)) !== null) {
+
+                let url = match[0];
+                let trailing = "";
+
+                // Keep punctuation after a URL as ordinary text.
+                while (/[.,;:!?)]$/.test(url)) {
+                    trailing = url.slice(-1) + trailing;
+                    url = url.slice(0, -1);
+                }
+
+                cell.appendChild(
+                    document.createTextNode(text.slice(lastIndex, match.index))
+                );
+
+                const link = document.createElement("a");
+
+                link.href = url;
+
+                // Display short link text instead of the full URL.
+                if (columnIndex === 19) {
+                    link.textContent = "Visit website";
+                } else if (/audio guide/i.test(text)) {
+                    link.textContent = "Audio guide";
+                } else {
+                    link.textContent = "Open link";
+                }
+
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                cell.appendChild(link);
+
+                if (trailing) {
+                    cell.appendChild(document.createTextNode(trailing));
+                }
+
+                lastIndex = match.index + match[0].length;
+
+            }
+
+            cell.appendChild(document.createTextNode(text.slice(lastIndex)));
+
+            row.appendChild(cell);
+
+        });
+
+        tableBody.appendChild(row);
+
+    });
+
+
+    // Update the number of displayed trails.
+
+    resultCount.textContent =
+        "Showing " + filteredTrails.length +
+        " of " + trails.length + " trails.";
+
+}
+
+
+// ========================================
+// SEARCH FUNCTIONALITY
+// ========================================
+
+searchInput.addEventListener("input", renderTable);
+
+
+// Display the table when the page loads.
+
+renderTable();
+
+</script>
+
+</body>
+</html>
