@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,19 +26,7 @@
         text-align: center;
     }
 
-    .search-area {
-        margin: 25px 0;
-    }
-
-    input {
-        padding: 12px;
-        width: 100%;
-        max-width: 400px;
-        border: 1px solid #444;
-        border-radius: 5px;
-        font-size: 16px;
-        box-sizing: border-box;
-    }
+    /* Table wrapper */
 
     .table-wrapper {
         overflow-x: auto;
@@ -45,8 +34,39 @@
         border-radius: 8px;
     }
 
+    /* Top and bottom scrollbar styling */
+
+    .top-scrollbar {
+        overflow-x: auto;
+        overflow-y: hidden;
+        height: 24px;
+        margin-bottom: 5px;
+    }
+
+    .top-scrollbar-inner {
+        height: 1px;
+    }
+
+    .top-scrollbar::-webkit-scrollbar,
+    .table-wrapper::-webkit-scrollbar {
+        height: 20px;
+    }
+
+    .top-scrollbar::-webkit-scrollbar-thumb,
+    .table-wrapper::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+    }
+
+    .top-scrollbar::-webkit-scrollbar-track,
+    .table-wrapper::-webkit-scrollbar-track {
+        background: #e0e0e0;
+        border-radius: 10px;
+    }
+
     table {
-        width: 100%;
+        width: max-content;
+        min-width: 100%;
         border-collapse: collapse;
         background: white;
     }
@@ -60,6 +80,36 @@
     th {
         background-color: #c4d9b8;
         white-space: nowrap;
+    }
+
+    /* Freeze the first column */
+
+    th:first-child,
+    td:first-child {
+        position: sticky;
+        left: 0;
+        white-space: nowrap;
+        box-shadow: 2px 0 4px rgba(0, 0, 0, 0.12);
+    }
+
+    th:first-child {
+        background-color: #c4d9b8;
+        z-index: 3;
+    }
+
+    td:first-child {
+        background-color: white;
+        z-index: 2;
+    }
+
+    /* Keep the frozen column's alternating row colors */
+
+    tr:nth-child(even) td:first-child {
+        background-color: #f3f7f0;
+    }
+
+    tr:hover td:first-child {
+        background-color: #e1edd9;
     }
 
     th button {
@@ -78,7 +128,6 @@
     }
 
     th button:focus,
-    input:focus,
     a:focus {
         outline: 3px solid #174e91;
         outline-offset: 3px;
@@ -136,42 +185,32 @@
 <h1>All Persons Trails in Western Massachusetts</h1>
 
 <p>
-Here is information about some of the All Persons Trails in Western Massachusetts.  Please note that this list is not comprehensive.
-</p>
-
-<p>
-    For more information about All Persons Trails, visit
+This site presents features of select All Persons Trails in Western Massachusetts.  Please note the provided list of trails is not comprehensive.
+    Other great sources of information on All Persons Trails include
     <a href="https://www.unpavedtrailsforall.org/"
        target="_blank"
        rel="noopener noreferrer">
-        Unpaved Trails for All's website</a>.
+        Unpaved Trails for All</a> and <a href="https://gis.audubon.org/birdability/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Mass Audubon's Birdability Map</a>.
 </p>
 
 <p>
     <a class="gallery-link" href="photos.html">
-        View Trail Photo Gallery →
+        View photos of the trails →
     </a>
 </p>
 
-<div class="search-area">
-
-    <label for="search">
-        <strong>Search and filter trails:</strong>
-    </label>
-
-    <br><br>
-
-    <input
-        type="search"
-        id="search"
-        placeholder="Search all trail information..."
-        aria-label="Search all trail information">
-
-</div>
-
 <p class="sort-instructions">
-    Select a column heading to sort its information. Select it again to reverse the order. Scroll to the right to access all features.
+    Scroll to the right to access all features. Select a column heading to sort its features. Select it again to reverse the order.
 </p>
+
+<!-- Top scrollbar -->
+
+<div class="top-scrollbar" aria-label="Scroll table horizontally">
+    <div class="top-scrollbar-inner"></div>
+</div>
 
 <div class="table-wrapper">
 
@@ -429,7 +468,7 @@ const trails = [
         "1",
         "No",
         "Loop",
-        "5'-6.5 feet",
+        "5-6.5 feet",
         "Crushed stone",
         "<=5%",
         "2",
@@ -453,7 +492,6 @@ const trails = [
 
 const headerRow = document.getElementById("tableHeaders");
 const tableBody = document.getElementById("tableBody");
-const searchInput = document.getElementById("search");
 const resultCount = document.getElementById("resultCount");
 
 let sortColumn = -1;
@@ -499,24 +537,13 @@ function renderTable() {
 
     tableBody.innerHTML = "";
 
-    const searchTerm = searchInput.value.toLowerCase();
-
-    // Filter all columns using the search box.
-
-    let filteredTrails = trails.filter(trail =>
-
-        trail.some(value =>
-            String(value).toLowerCase().includes(searchTerm)
-        )
-
-    );
-
-
     // Sort by the selected column.
+
+    let displayedTrails = [...trails];
 
     if (sortColumn !== -1) {
 
-        filteredTrails.sort((a, b) => {
+        displayedTrails.sort((a, b) => {
 
             const x = a[sortColumn];
             const y = b[sortColumn];
@@ -574,7 +601,7 @@ function renderTable() {
 
     // Populate the table and create short clickable links.
 
-    filteredTrails.forEach(trail => {
+    displayedTrails.forEach(trail => {
 
         const row = document.createElement("tr");
 
@@ -645,22 +672,39 @@ function renderTable() {
     // Update the number of displayed trails.
 
     resultCount.textContent =
-        "Showing " + filteredTrails.length +
-        " of " + trails.length + " trails.";
+        "Showing " + displayedTrails.length + " of " + displayedTrails.length +" trails.";
 
 }
 
 
 // ========================================
-// SEARCH FUNCTIONALITY
+// TOP SCROLLBAR FUNCTIONALITY
 // ========================================
 
-searchInput.addEventListener("input", renderTable);
+const topScrollbar = document.querySelector(".top-scrollbar");
+const topScrollbarInner = document.querySelector(".top-scrollbar-inner");
+const tableWrapper = document.querySelector(".table-wrapper");
+const table = document.getElementById("trailTable");
+
+function updateTopScrollbar() {
+    topScrollbarInner.style.width = table.scrollWidth + "px";
+}
+
+topScrollbar.addEventListener("scroll", () => {
+    tableWrapper.scrollLeft = topScrollbar.scrollLeft;
+});
+
+tableWrapper.addEventListener("scroll", () => {
+    topScrollbar.scrollLeft = tableWrapper.scrollLeft;
+});
+
+window.addEventListener("resize", updateTopScrollbar);
 
 
 // Display the table when the page loads.
 
 renderTable();
+updateTopScrollbar();
 
 </script>
 
