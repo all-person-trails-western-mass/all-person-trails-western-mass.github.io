@@ -7,12 +7,15 @@
 
 <title>Trail Directory</title>
 
-<!-- Atkinson Hyperlegible Next font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         background-color: #e5efdf;
         color: #111111;
@@ -32,11 +35,16 @@
         font-weight: 700;
     }
 
+    /* Table wrapper */
+
     .table-wrapper {
         overflow-x: auto;
         background: white;
         border-radius: 8px;
+        -webkit-overflow-scrolling: touch;
     }
+
+    /* Top and bottom scrollbar styling */
 
     .top-scrollbar {
         overflow-x: auto;
@@ -66,6 +74,8 @@
         border-radius: 10px;
     }
 
+    /* Table */
+
     table {
         width: max-content;
         min-width: 100%;
@@ -78,6 +88,7 @@
         text-align: left;
         border: 1px solid #cccccc;
         font-weight: 400;
+        vertical-align: top;
     }
 
     th {
@@ -85,7 +96,7 @@
         white-space: nowrap;
     }
 
-    /* Freeze the first column and slightly bold trail names */
+    /* Freeze the first column */
 
     th:first-child,
     td:first-child {
@@ -106,6 +117,8 @@
         font-weight: 600;
     }
 
+    /* Frozen column alternating colors */
+
     tr:nth-child(even) td:first-child {
         background-color: #f3f7f0;
     }
@@ -113,6 +126,8 @@
     tr:hover td:first-child {
         background-color: #e1edd9;
     }
+
+    /* Sortable headings */
 
     th button {
         font-family: inherit;
@@ -136,6 +151,8 @@
         outline-offset: 3px;
     }
 
+    /* Links */
+
     td a {
         color: #174c26;
         text-decoration: underline;
@@ -146,6 +163,8 @@
         color: #244528;
     }
 
+    /* Alternating rows */
+
     tr:nth-child(even) {
         background-color: #f3f7f0;
     }
@@ -153,6 +172,8 @@
     tr:hover {
         background-color: #e1edd9;
     }
+
+    /* Gallery link */
 
     .gallery-link {
         display: inline-block;
@@ -174,9 +195,122 @@
         margin-bottom: 10px;
     }
 
-    @media (max-width: 600px) {
+    /* Mobile table adjustments */
+
+    @media (max-width: 700px) {
+
         body {
-            padding: 15px;
+            padding: 12px;
+        }
+
+        h1 {
+            font-size: 25px;
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        .gallery-link {
+            display: block;
+            text-align: center;
+            padding: 14px;
+        }
+
+        .sort-instructions {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Keep the top scrollbar visible */
+
+        .top-scrollbar {
+            height: 20px;
+            margin-bottom: 4px;
+        }
+
+        .top-scrollbar::-webkit-scrollbar,
+        .table-wrapper::-webkit-scrollbar {
+            height: 16px;
+        }
+
+        /* Keep all trails in one continuous table */
+
+        .table-wrapper {
+            display: block;
+            overflow-x: auto;
+            overflow-y: visible;
+            border-radius: 6px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: max-content;
+            min-width: 100%;
+            table-layout: auto;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 10px 11px;
+            line-height: 1.45;
+            white-space: normal;
+            vertical-align: top;
+            min-width: 105px;
+            max-width: 190px;
+            overflow-wrap: break-word;
+        }
+
+        /* Keep the trail name column frozen */
+
+        th:first-child,
+        td:first-child {
+            position: sticky;
+            left: 0;
+            min-width: 145px;
+            max-width: 160px;
+            white-space: normal;
+            overflow-wrap: break-word;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.15);
+        }
+
+        th:first-child {
+            z-index: 3;
+            background-color: #c4d9b8;
+        }
+
+        td:first-child {
+            z-index: 2;
+            background-color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td:first-child {
+            background-color: #f3f7f0;
+        }
+
+        tr:hover td:first-child {
+            background-color: #e1edd9;
+        }
+
+        /* Allow column headings to wrap */
+
+        th button {
+            white-space: normal;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        /* Allow links to wrap on small screens */
+
+        td a {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        #resultCount {
+            font-size: 15px;
         }
     }
 </style>
@@ -211,17 +345,24 @@ Other great sources of information on All Persons Trails include
     Scroll to the right to access all features. Select a column heading to sort its features. Select it again to reverse the order.
 </p>
 
+<!-- Top scrollbar -->
+
 <div class="top-scrollbar" aria-label="Scroll table horizontally">
     <div class="top-scrollbar-inner"></div>
 </div>
 
+<!-- Trail table -->
+
 <div class="table-wrapper">
 
 <table id="trailTable">
+
     <thead>
         <tr id="tableHeaders"></tr>
     </thead>
+
     <tbody id="tableBody"></tbody>
+
 </table>
 
 </div>
@@ -259,6 +400,10 @@ const columns = [
     "Website",
     "Other"
 ];
+
+// Enter your trail information below.
+// Keep the information in the same order
+// as the column headings above.
 
 const trails = [
 
@@ -561,6 +706,8 @@ function renderTable() {
 
     }
 
+    // Update the sorting indicators.
+
     const headingButtons = headerRow.querySelectorAll("button");
 
     headingButtons.forEach((button, index) => {
@@ -585,6 +732,8 @@ function renderTable() {
 
     });
 
+    // Populate the table and create clickable links.
+
     displayedTrails.forEach(trail => {
 
         const row = document.createElement("tr");
@@ -592,6 +741,7 @@ function renderTable() {
         trail.forEach((value, columnIndex) => {
 
             const cell = document.createElement("td");
+
             const text = String(value);
 
             const urlPattern = /https?:\/\/[^\s<>"']+/g;
@@ -648,8 +798,11 @@ function renderTable() {
 
     });
 
+    // Update the number of displayed trails.
+
     resultCount.textContent =
-        "Showing " + displayedTrails.length + " of " + displayedTrails.length + " trails.";
+        "Showing " + displayedTrails.length + " of " +
+        displayedTrails.length + " trails.";
 
 }
 
