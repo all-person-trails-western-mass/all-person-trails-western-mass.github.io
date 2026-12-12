@@ -30,6 +30,8 @@
     }
 
     .trail-card {
+        box-sizing: border-box;
+        width: 100%;
         background: white;
         border-radius: 8px;
         padding: 20px;
@@ -43,12 +45,13 @@
 
     .photo-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 15px;
         margin: 15px 0;
     }
 
     .photo-grid img {
+        display: block;
         width: 100%;
         height: 220px;
         object-fit: cover;
@@ -90,16 +93,15 @@
 
 <h1>Trail Photo Gallery</h1>
 
-
 <!-- TRAIL 1 -->
 <div class="trail-card">
 
     <h2>Arcadia All Persons Trail</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/Arcadia2.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/Arcadia1.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/Arcadia3.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/Arcadia2.JPG" alt="Arcadia All Persons Trail photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/Arcadia1.JPG" alt="Arcadia All Persons Trail photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/Arcadia3.JPG" alt="Arcadia All Persons Trail photo 3">
     </div>
 
 </div>
@@ -110,9 +112,9 @@
     <h2>Fort River Trail at Silvio O. Conte</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/FortRiver1.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/FortRiver2.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/FortRiver3.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/FortRiver1.JPG" alt="Fort River Trail photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/FortRiver2.JPG" alt="Fort River Trail photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/FortRiver3.JPG" alt="Fort River Trail photo 3">
     </div>
 
 </div>
@@ -123,116 +125,88 @@
     <h2>Hickory Ridge</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/HickoryRidge1.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/HickoryRidge2.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/HickoryRidge3.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/HickoryRidge1.JPG" alt="Hickory Ridge photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/HickoryRidge2.JPG" alt="Hickory Ridge photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/HickoryRidge3.JPG" alt="Hickory Ridge photo 3">
     </div>
-    
-    
 
 </div>
 
-</div>
-
-<!-- TRAIL 3 -->
+<!-- TRAIL 4 -->
 <div class="trail-card">
 
     <h2>Kevin Flood Trail</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/KevinFlood3.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/KevinFlood2.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/KevinFlood1.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/KevinFlood3.JPG" alt="Kevin Flood Trail photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/KevinFlood2.JPG" alt="Kevin Flood Trail photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/KevinFlood1.JPG" alt="Kevin Flood Trail photo 3">
     </div>
-    
-    
 
 </div>
 
-</div>
-
-<!-- TRAIL 3 -->
+<!-- TRAIL 5 -->
 <div class="trail-card">
 
     <h2>Lake Wallace Sensory Trail</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/LWST3.jpg" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/LWST1.jpg" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/LWST2.jpg" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/LWST3.jpg" alt="Lake Wallace Sensory Trail photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/LWST1.jpg" alt="Lake Wallace Sensory Trail photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/LWST2.jpg" alt="Lake Wallace Sensory Trail photo 3">
     </div>
-    
-    
 
 </div>
 
-</div>
-
-<!-- TRAIL 3 -->
+<!-- TRAIL 6 -->
 <div class="trail-card">
 
     <h2>Mount Tom North</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/MountTom1.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/MountTom2.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/MountTom3.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/MountTom1.JPG" alt="Mount Tom North photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/MountTom2.JPG" alt="Mount Tom North photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/MountTom3.JPG" alt="Mount Tom North photo 3">
     </div>
-    
-    
 
 </div>
 
-</div>
-
-<!-- TRAIL 3 -->
+<!-- TRAIL 7 -->
 <div class="trail-card">
 
     <h2>Mutter's Field Trail</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/Mutters1.jpg" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/Mutters2.jpg" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/Mutters3.jpg" alt="Photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/Mutters1.jpg" alt="Mutter's Field Trail photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/Mutters2.jpg" alt="Mutter's Field Trail photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/3116662e025dfc3c1e878cf21d963d6a6224d65e/photos/Mutters3.jpg" alt="Mutter's Field Trail photo 3">
     </div>
-    
-    
 
 </div>
 
-</div>
-
-<!-- TRAIL 3 -->
+<!-- TRAIL 8 -->
 <div class="trail-card">
 
     <h2>River to Range Trail</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/RivertoRange1.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/RivertoRange2.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/RivertoRange3.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/RivertoRange1.JPG" alt="River to Range Trail photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/RivertoRange2.JPG" alt="River to Range Trail photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/RivertoRange3.JPG" alt="River to Range Trail photo 3">
     </div>
-    
-    
 
 </div>
 
-</div>
-
-<!-- TRAIL 3 -->
+<!-- TRAIL 9 -->
 <div class="trail-card">
 
     <h2>Terrace Trails</h2>
 
     <div class="photo-grid">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/TerraceTrails3.JPG" alt="Photo 1">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/TerraceTrails2.JPG" alt="Photo 2">
-        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/TerraceTrails1.JPG" alt="Photo 3">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/TerraceTrails3.JPG" alt="Terrace Trails photo 1">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/TerraceTrails2.JPG" alt="Terrace Trails photo 2">
+        <img src="https://raw.githubusercontent.com/exploring-03/all-persons-trails-western-mass/4bb61f68b13ac5bb0769e95ba60ffd2cfdf77523/photos/TerraceTrails1.JPG" alt="Terrace Trails photo 3">
     </div>
-    
-    
-
-</div>
 
 </div>
 
@@ -244,4 +218,3 @@
 
 </body>
 </html>
-
